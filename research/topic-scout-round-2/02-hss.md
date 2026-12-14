@@ -4,6 +4,7 @@
 
 For $s\ge4$ servers, one-private linear homomorphic secret sharing (HSS) of independent degree-two computations has optimal download rate $(s-2)/s$ over a field. The batch size matters. At rate $(s-2)/s$, writing $j$ for the number of symbols downloaded per server, the binary case requires $j\ge\lceil\log_2(s-1)\rceil$ and attains equality.
 
+* [Fosli, Ishai, Kolobov and Wootters, ITCS 2022](https://doi.org/10.4230/LIPIcs.ITCS.2022.71), Theorems 1–3, give the code-based and Shamir-based benchmarks and the linear rate upper bound. The construction in Theorem 1 makes the upload cost of replication explicit.
 * [Blackwell and Wootters, ITCS 2024](https://doi.org/10.4230/LIPIcs.ITCS.2024.16), Definition 16, Lemma 23, Theorems 27, 30–31 and Corollary 33. Use $d=2,t=1$, $m\ge2$. Their generator-matrix criterion and extended Reed–Solomon construction are over a specified field. In the even-field exceptional case the lower bound $s-1$ still holds in this specialization.
 * [Blackwell and Wootters, ITC 2024](https://doi.org/10.4230/LIPIcs.ITC.2024.7), [full version](https://arxiv.org/pdf/2403.08719), Theorems 10 and 12, treat arbitrary rates and the replicated-sharing construction. Giving up some download rate can lower amortization. The question here fixes the rate.
 * [Cramer and Fehr, §1, pp. 273–274](https://homepages.cwi.nl/~fehr/mypapers/CF02.pdf) discuss extension rings of the integers and exceptional sets. [MPC over rings, 2024/837, §2.1](https://eprint.iacr.org/2024/837) describes why a **specified** Galois ring admits large exceptional sets using an extension whose definition depends on its residue field.
@@ -25,6 +26,8 @@ H_\infty=\binom{0}{I_j},\qquad H_a=\binom{I_j}{M_a}.
 $$
 
 Any two blocks are unimodular precisely when $\det(M_a-M_b)=\pm1$ for all distinct finite indices. To form $G$, put two parity blocks last and left-normalize $H$ to $[B\ I_{2j}]$. Use $G=[I_\ell\ {-B^T}]$. Maximal complementary minors agree up to sign by expanding along identity columns. Conversely, normalize a good $G$ in the same way and dualize. Two distinguished blocks of $H$ can be made coordinate blocks, then each remaining upper block is invertible and can be right-normalized. This gives the displayed form, including the zero slope. Modulo two, evaluating every finite slope on a fixed nonzero vector must give distinct results. Hence $s-1\le 2^j$.
+
+The [one-output experiment](02b-one-output.md) gives a preliminary simultaneous construction at the same $j$ with $\ell=(s-2)j-1$. That argument uses rectangular minors. This file concerns the exact square case.
 
 ## What transfers and what fails
 

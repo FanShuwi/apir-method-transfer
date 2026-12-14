@@ -55,6 +55,8 @@ $$
 
 For opposite roles the two matrix products are uniform on the kernel of $(d(y)^T,e(x)^T)$, conditional on all $\lambda_k$. For a valid pair the joint distribution is uniform on the affine fiber determined by the one requested record. For an inconsistent pair a nonzero syndrome makes the fiber value uniform and the joint distribution uniform everywhere. For distinct payloads with the same role the two products are jointly uniform. Duplicate requests give one uniform answer twice. These distributions give explicit simulators, e.g. fill all but a unit coordinate uniformly and solve the one linear equation.
 
+The relevant linear-algebra precedent is the use of bivariate restrictions to detect low-rank matrices, e.g. [Forbes and Guruswami, Appendix B, Proposition B.11](https://www.ias.edu/sites/default/files/math/csdm/14-15/ForbesGur.pdf) citing Forbes and Shpilka. That proposition uses an element of large order. The following rank-two special case uses formal substitution to work even over the binary field.
+
 For an $n\times m$ matrix, index from zero and put
 
 $$
@@ -67,7 +69,7 @@ A linear test on two products has a coefficient array of rank at most two. It ca
 
 ### Handle nonbinary queries without branching
 
-Let $z$ contain the entire raw query including role. Form the coefficient lists of $Z(T)=\sum_i z_iT^i$ and $G(T)=\sum_i z_i(z_i-1)T^i$. Append to the computed answer an **additive mask of the same width** $R'\,v(z)$ where $v$ concatenates the coefficient lists of $G$ and $G Z$, and $R'$ is an independent rectangular matrix of the above family. Use polynomial role selection even on malformed inputs. The extra mask is zero on bit strings. Over a field every nonbinary string gives a nonzero tag. Two distinct such strings give independent tags since proportionality of both lists would imply $G(Z-Z')=0$ up to a nonzero scalar. Thus any nonbinary request receives a uniform mask independent of a different request's corresponding mask. A duplicate is again simulated by a repeated uniform vector. This argument uses the field hypothesis.
+Let $z$ contain the entire raw query including role. Form the coefficient lists of $Z(T)=\sum_i z_iT^i$ and $G(T)=\sum_i z_i(z_i-1)T^i$. Add to the computed answer a **mask of the same width** $R'\,v(z)$ where $v$ concatenates the coefficient lists of $G$ and $G Z$, and $R'$ is an independent rectangular matrix of the above family. Use polynomial role selection even on malformed inputs. The extra mask is zero on bit strings. Over a field every nonbinary string gives a nonzero tag. Two distinct such strings give independent tags since proportionality of both lists would imply $G(Z-Z')=0$ up to a nonzero scalar. Thus any nonbinary request receives a uniform mask independent of a different request's corresponding mask. A duplicate is again simulated by a repeated uniform vector. This argument uses the field hypothesis.
 
 For the finite exceptional sizes in Wang §14 the clear fallback returning the database needs replacement. A same-model linear-cost baseline for all $N$ is to send a uniform binary address $x$ to the first role and $y=x\oplus i$ to the second. Return the clear vector indexed by $b$ with entries $X_{x\oplus b}$ (padded by zero) from role zero, selected by the one-hot $d(y)$, and a zero vector from role one. Every opposite-role bit pair is valid. Apply the same pads and nonbinary guard. This costs $O(N)$ and handles all small cases.
 

@@ -1,0 +1,8 @@
+Primitive counterexample: det = 9 gcd of codimension-one minors = 3
+Passed 120 pairs. Nonunit integer determinants: 120
+Max point bits: 59 max norm bits: 243
+120 direct integer left inverses at r=2
+Two direct integer left inverses per r in {3,4,6}
+120 exact mask-translation identities at t=2, r=4
+Z/2 view histograms agree for the two tested secrets
+Z/12 HSS: 10 batches x 7 products, 4 servers x 4 downloads
